@@ -1,5 +1,8 @@
 # chess-videos-skill
 
+[![Install on Skills Hub](https://skills-hub.ai/api/badges/skill/chess-videos)](https://skills-hub.ai/skills/chess-videos) ![GitHub Repo stars](https://img.shields.io/github/stars/Just1diaxx/chess-videos-skill) 
+
+
 A skill for Claude Code and other AI agents that makes **chess explainer videos** (9:16 Shorts, about a minute) from a PGN. It first lets you pick the voice, then writes the explanation or sharpens yours, and draws every frame in code: a 3D board, moving pieces, glowing arrows, captions that light up word by word, plus sound effects. Moves, checks and mates are **verified against the game**, not guessed. No AI image or video generator is involved, and the default voice runs on your computer.
 
 > [!IMPORTANT]
