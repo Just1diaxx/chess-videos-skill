@@ -1,0 +1,161 @@
+{
+  "pgn": "1. e4 e5 2. Nf3 d6 3. Bc4 Bg4 4. Nc3 g6 5. Nxe5 Bxd1 6. Bxf7+ Ke7 7. Nd5# 1-0",
+  "language": "en",
+  "voice": "af_heart",
+  "speed": 1.05,
+  "hero": "white",
+  "theme": "royal",
+  "eval_bar": true,
+  "beats": [
+    {
+      "goto": 12,
+      "move": true,
+      "move_at": "checkmate",
+      "say": "You just lost your queen. And this is checkmate.",
+      "red": ["lost", "queen"],
+      "gold": ["checkmate"]
+    },
+    {
+      "say": "Two knights and a bishop did it.",
+      "gold": ["knights", "bishop"],
+      "fx": [
+        { "type": "beam", "from": "d5", "to": "e7", "at": "Two" },
+        { "type": "beam", "from": "e5", "to": "d7", "at": "knights" },
+        { "type": "beam", "from": "f7", "to": "e8", "at": "bishop" }
+      ]
+    },
+    { "goto": 0, "say": "Let's rewind. You're White.", "gold": ["White"] },
+    { "move": true, "say": "You open with e4.", "gold": ["e4"] },
+    { "move": true, "say": "They answer with e5." },
+    { "move": true, "say": "Your knight comes out.", "gold": ["knight"] },
+    { "move": true, "say": "They defend with d6." },
+    {
+      "move": true,
+      "say": "Your bishop aims at f7.",
+      "gold": ["f7"],
+      "fx": [{ "type": "beam", "from": "c4", "to": "f7", "at": "aims" }]
+    },
+    {
+      "move": true,
+      "say": "Their bishop pins your knight to your queen.",
+      "red": ["pins", "queen"],
+      "fx": [
+        {
+          "type": "beam",
+          "from": "g4",
+          "to": "d1",
+          "color": "red",
+          "at": "pins"
+        }
+      ]
+    },
+    {
+      "move": true,
+      "say": "You bring out the other knight.",
+      "gold": ["knight"]
+    },
+    { "move": true, "say": "They play g6.", "red": ["g6"] },
+    {
+      "say": "It looks harmless. It's the mistake.",
+      "red": ["mistake"],
+      "fx": [
+        {
+          "type": "tile",
+          "sq": "g6",
+          "color": "red",
+          "label": true,
+          "at": "mistake"
+        }
+      ]
+    },
+    {
+      "move": true,
+      "say": "And you take on e5 anyway.",
+      "move_at": "take",
+      "gold": ["e5", "anyway"]
+    },
+    {
+      "say": "Wait. Isn't your queen hanging?",
+      "red": ["queen", "hanging"],
+      "fx": [
+        {
+          "type": "beam",
+          "from": "g4",
+          "to": "d1",
+          "color": "red",
+          "at": "queen"
+        }
+      ]
+    },
+    {
+      "say": "Their smart move is to take your knight.",
+      "red": ["knight"],
+      "fx": [{ "type": "try", "move": "d6e5", "at": "take" }]
+    },
+    {
+      "say": "Then your queen takes the bishop, and you're a pawn up.",
+      "gold": ["queen", "pawn", "up"],
+      "fx": [{ "type": "beam", "from": "d1", "to": "g4", "at": "takes" }]
+    },
+    {
+      "move": true,
+      "say": "But they grab the queen instead.",
+      "move_at": "grab",
+      "red": ["grab", "queen"]
+    },
+    { "say": "Free queen? It's mate in two.", "gold": ["mate", "two"] },
+    { "move": true, "say": "Bishop takes f7.", "gold": ["f7"] },
+    {
+      "say": "Check.",
+      "gold": ["Check"],
+      "fx": [{ "type": "beam", "from": "f7", "to": "e8" }]
+    },
+    {
+      "say": "The king can't take it. Your knight is guarding.",
+      "gold": ["knight", "guarding"],
+      "fx": [{ "type": "beam", "from": "e5", "to": "f7", "at": "knight" }]
+    },
+    {
+      "say": "So it has one square left. e7.",
+      "red": ["one"],
+      "gold": ["e7"],
+      "fx": [{ "type": "tile", "sq": "e7", "label": true, "at": "e7" }]
+    },
+    { "move": true, "say": "The king steps up." },
+    {
+      "move": true,
+      "say": "Now, knight d5. Checkmate.",
+      "move_at": "knight",
+      "gold": ["d5", "Checkmate"]
+    },
+    {
+      "say": "Why can't the king run?",
+      "red": ["run"],
+      "fx": [{ "type": "beam", "from": "d5", "to": "e7", "at": "king" }]
+    },
+    {
+      "say": "Some squares you attack. Its own pieces block the rest.",
+      "gold": ["attack"],
+      "red": ["block"],
+      "fx": [{ "type": "escapes", "at": "squares" }]
+    },
+    {
+      "say": "And nothing can take that knight.",
+      "gold": ["nothing", "knight"],
+      "fx": [{ "type": "tile", "sq": "d5", "label": true, "at": "knight" }]
+    },
+    {
+      "say": "That's Légal's trap. Your queen was the bait.",
+      "speak": "That's Lay-gahl's trap. Your queen was the bait.",
+      "gold": ["Légal's", "trap"],
+      "red": ["bait"],
+      "fx": [{ "type": "vanish", "sq": "e7", "at": "bait" }]
+    },
+    { "say": "Save this for your next game.", "gold": ["next", "game"] }
+  ],
+  "outro": {
+    "title": "Follow for more chess traps",
+    "subtitle": "and send this to a friend who grabs every queen.",
+    "highlight": "queen"
+  }
+}

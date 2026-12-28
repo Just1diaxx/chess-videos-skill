@@ -1,0 +1,6 @@
+reference.mp4
+out/
+build/
+__pycache__/
+models/
+assets/fonts/

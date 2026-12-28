@@ -1,0 +1,5 @@
+chess>=1.10
+pillow>=10
+numpy
+kokoro-onnx
+faster-whisper
