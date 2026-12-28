@@ -3,7 +3,13 @@
 A skill for Claude Code and other AI agents that makes **chess explainer videos** (9:16 Shorts, about a minute) from a PGN. It first lets you pick the voice, then writes the explanation or sharpens yours, and draws every frame in code: a 3D board, moving pieces, glowing arrows, captions that light up word by word, plus sound effects. Moves, checks and mates are **verified against the game**, not guessed. No AI image or video generator is involved, and the default voice runs on your computer.
 
 > [!IMPORTANT]
-> This skill is still in active development. I more need a [feedback](https://github.com/Just1diaxx/chess-videos-skill/issues) about what you don't like, rather than insult because you didn't get the perfect result at the first try.
+> This skill is still in active development. Constructive [feedback](https://github.com/Just1diaxx/chess-videos-skill/issues) on what you don't like is much more helpful than complaints if you don't get the perfect result on the first try.
+
+> [!NOTE]
+> Getting great results with agent skills takes a bit of practice—there is no one-size-fits-all manual, so experiment with prompts and iterate.
+
+> [!CAUTION]
+> Always review and approve any agent skill you download from the internet. Unlike opaque packages, every script here is open and readable so you can verify what runs on your machine.
 
 ![King's Gambit: frame sheet](assets/preview/kings_gambit_sheet.jpg)
 
