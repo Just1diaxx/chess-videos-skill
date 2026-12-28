@@ -38,7 +38,7 @@ Already have an explanation? Paste it with the game. You get an improved version
 |---|---|
 | `SKILL.md` | The recipe the agent follows: voice → facts → explanation → project file → check → stills → render |
 | `references/` | Script writing, the project file format, and the measured default style |
-| `examples/kings_gambit.json` | A complete project: a seven-move mate with a double check |
+| `examples/legals_trap.json` | A complete project: Légal's trap, a seven-move mate, with the eval bar on (needs Stockfish) |
 | `scripts/` | PGN facts and script checks, the timeline, the 3D renderer, narration and sound, and `make_video.py` to run it all |
 
 ## Licences

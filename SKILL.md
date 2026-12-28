@@ -52,7 +52,7 @@ position does not call for. At the end, list what you used and what you left out
    If they keep the original, use their words exactly. A factual error in it (an illegal idea, a false "mate")
    is named once, with the fix; the choice stays theirs.
 
-3. **Project file.** Copy `examples/kings_gambit.json` and fill it (format: `references/project_format.md`).
+3. **Project file.** Copy `examples/legals_trap.json` and fill it (format: `references/project_format.md`).
    One beat per sentence or short clause.
 4. **Check.** `python scripts/make_video.py project.json --check`. Fix every ERROR. The check covers legality, check and
    mate wording and arrows, not move quality: claims like "best move" or "blunder" need an engine or a source.
