@@ -36,6 +36,13 @@ Open Claude Code and say:
 
 Already have an explanation? Paste it with the game. You get an improved version next to your original and choose which one to use.
 
+### Move rating icons
+You can put chess.com-style icons on the moves: brilliant, great, best, excellent, good, tricky, inaccuracy, mistake, miss and blunder. Before rendering, the agent shows you the script and you say where they go, either in words ("blunder on line 9") or by typing a tag after the word where the icon should pop up:
+
+> But they grab the queen instead. [blunder]
+
+The tag is not spoken or shown in the captions. Short forms such as `[??]` and `[!!]` work too.
+
 ## What's inside
 | Path | What |
 |---|---|

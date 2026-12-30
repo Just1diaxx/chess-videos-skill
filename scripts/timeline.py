@@ -37,13 +37,18 @@ def build(game, project, voices):
     hero = chess.WHITE if project.get("hero", "white") == "white" else chess.BLACK
     beats = project["beats"]
     plies = beat_plies(game, beats)
-    tl = {"moves": [], "fades": [], "fx": [], "captions": [], "sounds": [], "focus": [], "promos": [],
+    tl = {"moves": [], "fades": [], "fx": [], "captions": [], "sounds": [], "focus": [], "promos": [], "ratings": [],
           "evals": [], "hero": hero, "beat_starts": [], "beat_ends": []}
     first = beats[0].get("goto", 0)
     tl["start"] = {pid: sq for pid, sq in game.places[first].items()}
     where = dict(tl["start"])
     ply = first
     t = 0.0
+
+    def clear_ratings(when, sq=None):
+        for r in tl["ratings"]:
+            if sq is None or r["sq"] == sq:
+                r["t1"] = min(r["t1"], when)
 
     def glide(pid, to, t0, dur, arc):
         tl["moves"].append((pid, where[pid], to, t0, t0 + dur, arc))
@@ -57,6 +62,7 @@ def build(game, project, voices):
         busy_until = start + dur
 
         if "goto" in beat and i > 0 and beat["goto"] != ply:
+            clear_ratings(start)
             target = game.places[beat["goto"]]
             for pid in list(where):
                 if pid not in target:
@@ -81,6 +87,7 @@ def build(game, project, voices):
             named = word_time(timed, beat.get("move_at"), start)
             go = named + 0.42
             land = go + HOP
+            clear_ratings(go)
             a, b = chess.square_name(move.from_square), chess.square_name(move.to_square)
             knight = board.piece_type_at(move.from_square) == chess.KNIGHT
             tl["fx"].append({"type": "tile", "sq": b, "color": color, "label": True, "t0": named, "t1": land + 0.35, "lift": 0.16, "label_until": land})
@@ -109,6 +116,23 @@ def build(game, project, voices):
             tl["focus"].append((max(0.0, named - 0.35), [move.from_square, move.to_square]))
             tl["evals"].append((land, game.evals[ply]))
             busy_until = max(busy_until, land + 0.4)
+
+        # ratings: on the last move until the next one, or on a named square until the line ends
+        rated = []
+        for name, square, word in beat.get("ratings", []):
+            at = timed[word][1] if timed else start
+            if square is None:
+                sq = game.moves[ply - 1].to_square
+                if beat.get("move"):
+                    at = max(at, land)
+            else:
+                sq = chess.parse_square(square)
+            clear_ratings(at, sq)
+            rating = {"name": name, "sq": sq, "t0": at, "t1": float("inf")}
+            tl["ratings"].append(rating)
+            if square is not None:
+                rated.append(rating)
+            busy_until = max(busy_until, at + 0.8)
 
         board = game.boards[ply]
         for fx in beat.get("fx", []):
@@ -152,6 +176,10 @@ def build(game, project, voices):
                 if pid is not None:
                     tl["fades"].append((pid, at, at + 1.0, False, "burn:blue"))
                     tl["sounds"].append((at, "mate"))
+                    clear_ratings(at, chess.parse_square(fx["sq"]))
+
+        for rating in rated:
+            rating["t1"] = min(rating["t1"], busy_until)
 
         # captions
         colored = []

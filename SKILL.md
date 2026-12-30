@@ -52,6 +52,13 @@ position does not call for. At the end, list what you used and what you left out
    If they keep the original, use their words exactly. A factual error in it (an illegal idea, a false "mate")
    is named once, with the fix; the choice stays theirs.
 
+   **Rating icons (chess.com style), before the project file.** When the script is agreed, show it once with its lines
+   numbered and ask whether they want rating icons, and where: "line 9 blunder", or tags typed into the text, as in
+   `They grab the queen. [blunder]`. List the ten: brilliant, great, best, excellent, good, tricky, inaccuracy,
+   mistake, miss, blunder. Only the user decides which icons appear and when: never add, move or change one yourself,
+   also under "I want everything". If the engine clearly disagrees with a rating, say so once; the choice stays theirs.
+   Skip the question if they already placed them or declined. Put the tags in `say` (see `references/project_format.md`).
+
 3. **Project file.** Copy `examples/legals_trap.json` and fill it (format: `references/project_format.md`).
    One beat per sentence or short clause.
 4. **Check.** `python scripts/make_video.py project.json --check`. Fix every ERROR. The check covers legality, check and
@@ -68,7 +75,7 @@ render again under a new name; never overwrite a version the user approved.
 **Fixed:** the voice is the clock (every move and effect anchored to a spoken word); captions say exactly what the voice
 says; the board never shows an illegal position; no claim without a fact behind it.
 **Free (the user's):** theme (`royal`, `walnut`, `emerald`), voice, speed, language, music file, outro text, colors of
-words, eval bar. The default look and rhythm are measured in `references/reference_style.md`.
+words, eval bar, rating icons. The default look and rhythm are measured in `references/reference_style.md`.
 
 ## Rules
 - Do not copy another creator's script, voice, artwork, handle or website into a video. Formats are fine to learn from.

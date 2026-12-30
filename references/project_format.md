@@ -29,6 +29,29 @@ A ply is one half-move: White's 7th move is ply 13. `--facts` lists them.
 A move already draws its destination tile and label, source ring, arrow, hop, capture dissolve and check beams:
 add `fx` only for ideas the move itself does not show.
 
+## Move rating icons
+Write a tag inside `say`, right after the word on which the icon should appear. Tags are not spoken or captioned.
+
+```json
+{"move": true, "say": "But they grab the queen instead. [blunder]"}
+```
+| Tag | Short form | Icon |
+|---|---|---|
+| `[brilliant]` | `[!!]` | teal !! |
+| `[great]` | `[!]` | blue-grey ! |
+| `[best]` | | green star |
+| `[excellent]` | | green thumbs up |
+| `[good]` | | soft green check |
+| `[tricky]` | `[!?]` | purple !? |
+| `[inaccuracy]` | `[?!]` | yellow ?! |
+| `[mistake]` | `[?]` | orange ? |
+| `[miss]` | | coral cross |
+| `[blunder]` | `[??]` | red ?? |
+
+- The icon marks the **last move played**. It never shows before the piece lands, and stays until the next move or `goto`.
+- To rate an idea shown with `try`, name its square: `"What if the pawn takes? [mistake e5]"`. It stays until the line ends.
+- A later tag on the same square replaces the earlier one: `"A blunder? [blunder] No. Brilliant. [brilliant]"`.
+
 ## Effects
 Each takes optional `at` (word that triggers it), `hold` (seconds) and `color` (`gold`, `red`, `blue`).
 

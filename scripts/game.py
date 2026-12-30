@@ -6,6 +6,8 @@ import chess
 import chess.engine
 import chess.pgn
 
+from ratings import COLORS as RATINGS
+
 
 class Game:
     def __init__(self, pgn_text):
@@ -142,6 +144,11 @@ def check_script(game, project):
             if re.fullmatch(r"\s*(check|scacco)[.!]?\s*", say) and not board.is_check():
                 errors.append(f"beat {i}: says check but ply {ply} is not check")
         words = {re.sub(r"[^\w]", "", w) for w in say.split()}
+        for name, square, _ in beat.get("ratings", []):
+            if name not in RATINGS:
+                errors.append(f"beat {i}: unknown rating [{name}], use one of: {', '.join(RATINGS)}")
+            elif square is None and ply == 0:
+                errors.append(f"beat {i}: [{name}] has no move to rate at the start position")
         for fx in beat.get("fx", []):
             kind = fx.get("type")
             if fx.get("at") and re.sub(r"[^\w]", "", fx["at"].lower()) not in words:

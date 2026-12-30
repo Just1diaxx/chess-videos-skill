@@ -8,6 +8,8 @@ import chess
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
+from ratings import icon
+
 W, H, SS = 720, 1280, 2
 FOCAL, DIST, CY, PITCH = 1340.0, 10.4, 712.0, math.radians(52)
 
@@ -592,6 +594,7 @@ class Scene:
             elif scale > 0.02:
                 draw_piece(draw, cam, kind, color, base, at, facing, 1.08 * scale)
 
+        self.draw_ratings(img, cam, t)
         if self.eval_bar:
             self.draw_eval(img, t)
         img = img.reduce(SS)
@@ -603,6 +606,27 @@ class Scene:
             full.paste(img, (0, -int(H * slide)))
             return full
         return img
+
+    def draw_ratings(self, img, cam, t):
+        """Icons beside the top right of the rated piece, always facing the viewer and in front of the pieces."""
+        for r in self.tl["ratings"]:
+            age = t - r["t0"]
+            k = envelope(t, r["t0"], r["t1"], 0.16, 0.15)
+            if k <= 0:
+                continue
+            (xy,), depth = cam.project([center(r["sq"]) + np.array([0, 0.85, 0])])
+            unit = cam.focal / depth[0] * SS  # one square, in pixels
+            pop = 1 + 0.28 * math.sin(math.pi * min(age / 0.32, 1.0))
+            size = max(2, int(unit * 0.52 * k * pop))
+            margin = unit * 0.3
+            right = (W - (26 if self.eval_bar else 4)) * SS - margin
+            x, y = min(max(xy[0] + unit * 0.42, margin), right), xy[1]
+            shadow = Image.new("RGBA", (size * 2, size * 2), (0, 0, 0, 0))
+            ImageDraw.Draw(shadow).ellipse([size * 0.5, size * 0.56, size * 1.5, size * 1.56], fill=(0, 0, 0, 120))
+            shadow = shadow.filter(ImageFilter.GaussianBlur(size * 0.06))
+            img.paste(shadow, (int(x - size), int(y - size)), shadow)
+            disc = icon(r["name"], size)
+            img.paste(disc, (int(x - size / 2), int(y - size / 2)), disc)
 
     def draw_eval(self, img, t):
         value = None

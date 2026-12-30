@@ -18,6 +18,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ratings  # noqa: E402
 import render  # noqa: E402
 import timeline  # noqa: E402
 import voice  # noqa: E402
@@ -73,6 +74,7 @@ def main():
     project = json.loads(path.read_text(encoding="utf-8"))
     pgn = project.get("pgn") or (path.parent / project["pgn_file"]).read_text(encoding="utf-8")
     game = Game(pgn)
+    ratings.extract(project)
     errors, warnings = check_script(game, project)
     for w in warnings:
         print("warning:", w)
