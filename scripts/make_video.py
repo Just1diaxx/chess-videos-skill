@@ -15,6 +15,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import chess
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -22,7 +23,7 @@ import ratings  # noqa: E402
 import render  # noqa: E402
 import timeline  # noqa: E402
 import voice  # noqa: E402
-from game import Game, check_script  # noqa: E402
+from game import Game, beat_plies, check_script  # noqa: E402
 
 FPS = 30
 SCENE = None
@@ -102,6 +103,10 @@ def main():
     tl = timeline.build(game, project, voices)
     theme = project.get("theme", "royal")
     print(f"\nduration {tl['duration']:.1f}s")
+    wrong = board_mismatches(render.Scene(game, tl, theme, eval_bar), project["beats"])
+    if wrong:
+        sys.exit("\n".join("ERROR: " + w for w in wrong))
+    print("board ok: the drawn pieces match the game wherever a beat ends at rest")
 
     if args.stills:
         scene = render.Scene(game, tl, theme, eval_bar)
@@ -139,6 +144,29 @@ def main():
         sys.exit("ffmpeg failed")
     (out.with_suffix(".srt")).write_text(srt(tl), encoding="utf-8")
     print("done ->", out)
+
+
+def board_mismatches(scene, beats):
+    """Compare the drawn pieces with the real position at the end of each beat."""
+    game, out = scene.game, []
+    vanished, last = set(), None  # dissolved on purpose, until the board jumps
+    for i, (beat, ply, end) in enumerate(zip(beats, beat_plies(game, beats), scene.tl["beat_ends"]), 1):
+        if beat.get("goto", last) != last:
+            vanished.clear()
+        last = ply
+        vanished |= {chess.parse_square(fx["sq"]) for fx in beat.get("fx", []) if fx["type"] == "vanish"}
+        t = end + 0.15
+        if any(t0 < t < t1 for _, _, _, t0, t1, _ in scene.tl["moves"]) or any(t0 < t < t1 for _, t0, t1, _, _ in scene.tl["fades"]):
+            continue  # still moving: nothing settled to compare
+        drawn = {}
+        for pid, (pos, scale, burn, _) in scene.pieces(t).items():
+            if burn == 0 and scale > 0.5:
+                drawn[chess.square(round(pos[0] + 3.5), round(pos[2] + 3.5))] = pid
+        real = {sq: pid for pid, sq in game.places[ply].items()}
+        bad = [sq for sq in chess.SQUARES if sq not in vanished and drawn.get(sq) != real.get(sq)]
+        if bad:
+            out.append(f"beat {i}: drawn board differs from the game on {', '.join(map(chess.square_name, bad))}")
+    return out
 
 
 def loudness_filter(wav):

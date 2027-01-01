@@ -451,11 +451,13 @@ class Scene:
             pos[1] = math.sin(math.pi * k) * arc * min(1.0, 0.35 + np.linalg.norm(center(b) - center(a)) / 4)
             state[pid] = pos
         out = {pid: [pos, 1.0, 0.0, None] for pid, pos in state.items()}
+        faded = set()  # pieces whose first fade has begun: later fade-ins must not hide them
         for pid, t0, t1, appear, extra in sorted(tl["fades"], key=lambda f: f[1]):
             if t < t0:
-                if appear and pid not in tl["start"]:
+                if appear and pid not in tl["start"] and pid not in faded:
                     out.pop(pid, None)
                 continue
+            faded.add(pid)
             k = min(1.0, (t - t0) / (t1 - t0))
             if appear:
                 out[pid] = [out[pid][0] if pid in out else center(extra), ease(k), 0.0, None]
